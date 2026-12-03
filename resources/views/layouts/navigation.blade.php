@@ -5,10 +5,8 @@
 
         <!-- Liens horizontaux -->
         <nav class="navbar-links">
-            <a href="{{ url('/') }}" class="nav-link">Accueil</a>
-            <a href="#" class="nav-link">Programme</a>
-            <a href="#" class="nav-link">Auteurs</a>
-            <a href="#" class="nav-link">Billetterie</a>
+            <a href="/auteurs" class="nav-link">Auteurs</a>
+            <a href="/album" class="nav-link">Album</a>
         </nav>
     </div>
 </header>
