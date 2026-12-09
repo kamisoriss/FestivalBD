@@ -9,6 +9,8 @@ Route::get('/', function () {
 });
 Route::get('/auteurs', [Auteur_Controller::class, 'index'])->name('auteurs');
 Route::get('/album', [Album_Controller::class, 'index'])->name('album');
-
-
+Route::post('/album', [Album_Controller::class, 'store']);
+Route::post('/auteurs', [Auteur_Controller::class, 'store']);
+Route::delete('/auteurs/{id}', [Auteur_Controller::class, 'delete'])->name('auteurs.delete');
+Route::delete('/albums/{id}', [Auteur_Controller::class, 'delete'])->name('album.delete');
 require __DIR__.'/auth.php';
