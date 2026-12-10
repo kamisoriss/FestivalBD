@@ -4,7 +4,7 @@
 @section('content')
     <h1>FESTIVAL INTERNATIONAL DE LA BANDE DESSINÉE</h1>
     <p>
-        Bienvenue sur l’application de gestion du festival de bande dessinée (BTS SIO SLAM — 2026–2027).
+        Bienvenue sur l’application de gestion du festival de bande dessinée.
         Retrouvez ici le suivi des auteurs et des albums afin d’exploiter les préférences des visiteurs
         (badges et albums aimés en prévente) et d’organiser les séances de dédicace aux meilleurs créneaux.
     </p>
