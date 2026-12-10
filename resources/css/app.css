@@ -297,3 +297,9 @@ form input[type="submit"]:active {
     transform: translate(2px, 2px);
     box-shadow: none;
 }
+.accueil-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
