@@ -7,6 +7,7 @@
         <nav class="navbar-links">
             <a href="/auteurs" class="nav-link">Auteurs</a>
             <a href="/album" class="nav-link">Album</a>
+            <a href="/classement" class="nav-link">Classement</a>
         </nav>
     </div>
 </header>

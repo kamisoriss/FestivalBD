@@ -103,4 +103,32 @@ class Auteur extends Model
             return $e->getMessage();
         }
     }
+    public static function lesPlusPopulaires(int $n = 5): Collection
+    {
+        self::$lastError = null;
+
+        try {
+            return self::query()
+                ->select('festivalbd.auteurs.*')
+                ->selectRaw('COUNT(festivalbd.album_visiteur.id_album_visiteur) as nb_likes')
+                ->leftJoin('festivalbd.albums', 'festivalbd.albums.id_auteur', '=', 'festivalbd.auteurs.id_auteurs')
+                ->leftJoin('festivalbd.album_visiteur', 'festivalbd.album_visiteur.id_album', '=', 'festivalbd.albums.id_albums')
+                ->groupBy('festivalbd.auteurs.id_auteurs')
+                ->orderByDesc('nb_likes')
+                ->limit($n)
+                ->get();
+        } catch (QueryException $e) {
+            $sqlState = $e->errorInfo[0] ?? null;
+            $previousMessage = $e->getPrevious()?->getMessage() ?? $e->getMessage();
+
+            $estErreurConnexion = (is_string($sqlState) && str_starts_with($sqlState, '08'))
+                || preg_match('/connection refused|could not translate host name|server closed the connection|network is unreachable|timed out/i', $previousMessage);
+
+            self::$lastError = $estErreurConnexion
+                ? 'Erreur de connexion, vérifiez votre connexion internet.'
+                : 'Erreur SQL lors du calcul des auteurs populaires : ' . $previousMessage;
+
+            return collect();
+        }
+    }
 }
