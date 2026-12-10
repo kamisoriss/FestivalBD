@@ -33,7 +33,7 @@
                 <tr>
                     <td>{{ $album->titre }}</td>
                     <td>{{ $album->date_parution }}</td>
-                    <td>{{ $album->auteur?->nom ?? '—' }}</td>                    <td class="col-action">
+                    <td>{{ $album->auteur?->prenom ?? '—' }}</td>                    <td class="col-action">
                         <button
                             type="button"
                             class="btn-supprimer"
