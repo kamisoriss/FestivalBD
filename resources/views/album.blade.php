@@ -14,18 +14,18 @@
     @if ($albums->isEmpty())
         <p>Aucun album trouvé en base.</p>
     @else
-        <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+        <table>
             <thead>
-            <tr style="background-color: #f2f2f2; text-align: left;">
+            <tr>
                 <th>
                     <div class="th-titre-filtre">
                         <input type="search" id="search-auteur" name="searchauteur" placeholder="Filtrer auteur...">
                         <span>Titre</span>
                     </div>
                 </th>
-                <th>date Parution</th>
+                <th>Date Parution</th>
                 <th>Auteur</th>
-                <th></th>
+                <th class="col-action"></th>
             </tr>
             </thead>
             <tbody>

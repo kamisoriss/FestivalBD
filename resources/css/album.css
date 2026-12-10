@@ -1,57 +1,3 @@
-.table-auteurs {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 16px;
-    font-family: sans-serif;
-}
-
-.table-auteurs th,
-.table-auteurs td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-    vertical-align: middle;
-}
-
-.table-auteurs thead tr {
-    background-color: #f2f2f2;
-}
-
-.table-auteurs tbody tr:hover {
-    background-color: #fafafa;
-}
-
-.col-action {
-    width: 56px;
-    text-align: right;
-}
-
-.btn-supprimer {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
-    background-color: #ffffff;
-    color: #555555;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-supprimer svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-}
-
-.btn-supprimer:hover {
-    background-color: #fee2e2;
-    border-color: #fca5a5;
-    color: #b91c1c;
-}
 .th-titre-filtre {
     display: flex;
     align-items: center;
@@ -59,38 +5,44 @@
 }
 
 .th-titre-filtre input {
-    font-weight: normal;
-    padding: 4px 8px;
+    font-weight: 500;
+    padding: 5px 10px;
+    border: 2px solid #facc15;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #18181b;
+    font-size: 0.85rem;
+    outline: none;
+    min-width: 165px;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 16px;
+.th-titre-filtre input::placeholder {
+    color: #71717a;
 }
 
-th, td {
-    padding: 10px 14px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-thead tr {
-    background-color: #f2f2f2;
+.th-titre-filtre input:focus {
+    background-color: #fffbeb;
+    border-color: #ffffff;
 }
 
 .form-ajout-album {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 16px;
+    gap: 18px;
     margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid #e5e5e5;
+    padding: 16px 18px;
+    background-color: #ffffff;
+    border: 2.5px solid #18181b;
+    border-radius: 8px;
+    box-shadow: 4px 4px 0px #18181b;
 }
 
 .form-ajout-album label {
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #18181b;
 }

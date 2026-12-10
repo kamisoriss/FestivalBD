@@ -1,55 +1,9 @@
-.table-auteurs {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 16px;
-    font-family: sans-serif;
+.table-auteurs tbody tr td:first-child {
+    font-weight: 800;
+    color: #111827;
 }
 
-.table-auteurs th,
-.table-auteurs td {
-    padding: 10px 12px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-    vertical-align: middle;
+.table-auteurs tbody tr td:nth-child(3) {
+    font-weight: 700;
+    color: #1d4ed8;
 }
-
-.table-auteurs thead tr {
-    background-color: #f2f2f2;
-}
-
-.table-auteurs tbody tr:hover {
-    background-color: #fafafa;
-}
-
-.col-action {
-    width: 56px;
-    text-align: right;
-}
-
-.btn-supprimer {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
-    background-color: #ffffff;
-    color: #555555;
-    cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.btn-supprimer svg {
-    width: 18px;
-    height: 18px;
-    fill: currentColor;
-}
-
-.btn-supprimer:hover {
-    background-color: #fee2e2;
-    border-color: #fca5a5;
-    color: #b91c1c;
-}
-
