@@ -17,8 +17,14 @@
         <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
             <thead>
             <tr style="background-color: #f2f2f2; text-align: left;">
-                <th>Titre</th>
+                <th>
+                    <div class="th-titre-filtre">
+                        <input type="search" id="search-auteur" name="searchauteur" placeholder="Filtrer auteur...">
+                        <span>Titre</span>
+                    </div>
+                </th>
                 <th>date Parution</th>
+                <th>Auteur</th>
                 <th></th>
             </tr>
             </thead>
@@ -27,7 +33,7 @@
                 <tr>
                     <td>{{ $album->titre }}</td>
                     <td>{{ $album->date_parution }}</td>
-                    <td class="col-action">
+                    <td>{{ $album->auteur?->nom ?? '—' }}</td>                    <td class="col-action">
                         <button
                             type="button"
                             class="btn-supprimer"
@@ -44,10 +50,11 @@
             </tbody>
         </table>
     @endif
-    <form method="post" action="{{ route('album') }}">
+    <form method="post" action="{{ route('album') }}" class="form-ajout-album">
         @csrf
         <label><input name="titrealbum" type="text">titre album</label>
         <label><input name="dateparu" type="date">date parution</label>
+        <label><input name="auteur" type="text">auteur</label>
         <input type="submit" name="addalbum">
     </form>
 @endsection

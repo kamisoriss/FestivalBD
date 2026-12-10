@@ -23,11 +23,13 @@ class Album_Controller
         $validated = $request->validate([
             'titrealbum' => ['required', 'string', 'max:255'],
             'dateparu' => ['required', 'date'],
+            'auteur' => ['required', 'string', 'max:255'],
         ]);
 
         $album = Album::ajouterAlbum(
             $validated['titrealbum'],
-            $validated['dateparu']
+            $validated['dateparu'],
+            $validated['auteur']
         );
 
         if (!$album || Album::$lastError) {
@@ -40,7 +42,6 @@ class Album_Controller
     public function delete(Request $request, int $id)
     {
         $deleted = Album::supprimerAlbum($id);
-
         if ($request->expectsJson()) {
             if (Album::$lastError) {
                 return response()->json([

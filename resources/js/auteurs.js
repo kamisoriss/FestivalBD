@@ -22,7 +22,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (response.ok) {
                 row?.remove();
             } else {
-                console.error('Erreur suppression, statut :', response.status);
+                const data = await response.json().catch(() => ({}));
+                console.error('Erreur suppression, statut :', response.status, data.message ?? '');
             }
         });
     });

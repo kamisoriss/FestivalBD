@@ -5,7 +5,13 @@
     @vite(['resources/css/auteur.css','resources/js/auteurs.js'])
     <h1>FESTIVAL BD- AUTEUR</h1>
     <p>Bienvenue sur la page des auteurs</p>
+    @php($messageErreur = $erreurDb ?? session('erreurDb'))
 
+    @if ($messageErreur)
+        <div style="padding: 10px 14px; margin: 12px 0; border: 1px solid #dc2626; background: #fee2e2; color: #991b1b; border-radius: 6px;">
+            {{ $messageErreur }}
+        </div>
+    @endif
     @if ($auteurs->isEmpty())
         <p>Aucun auteur trouvé en base.</p>
     @else
@@ -14,6 +20,7 @@
             <tr>
                 <th>Nom</th>
                 <th>Prénom</th>
+                <th>Nombre album</th>
                 <th class="col-action"></th>
             </tr>
             </thead>
@@ -22,6 +29,7 @@
                 <tr>
                     <td>{{ $auteur->nom }}</td>
                     <td>{{ $auteur->prenom }}</td>
+                    <td>{{ $auteur->nbalbum }}</td>
                     <td class="col-action">
                         <button
                             type="button"
